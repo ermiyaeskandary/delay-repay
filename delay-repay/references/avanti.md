@@ -1,6 +1,6 @@
 # Avanti West Coast Delay Repay: rules and form
 
-Taken from Avanti's Delay Repay page and claim form. If Avanti's page shows different figures, the page wins: update this file and `BANDS` in `scripts/train_delay.py`.
+The bands and the 28 days are on page 9 of [Avanti's Passenger's Charter 2026](https://www.avantiwestcoast.co.uk/-/media/avanti-pdfs/avanti-policies/2026/passenger-charter-2026.pdf#page=5). The rest is from its [Delay Repay page](https://www.avantiwestcoast.co.uk/help-and-support/delay-repay) and claim form. If Avanti shows different figures, Avanti's win: update this file.
 
 ## Rules
 
@@ -39,9 +39,21 @@ Portal: `https://delayrepay.avantiwestcoast.co.uk/`. It needs a Delay Repay acco
 
 The upload tool takes a file from the session's temporary folder, so save the email attachment there first. Take the price from the e-ticket: a travel agent's booking email can show one total for the whole trip.
 
+## Station names
+
+Stations on or near Avanti's routes, spelled as the train data site needs them:
+
+Bangor (Gwynedd) (BNG); Birmingham International (BHI); Birmingham New Street (BHM); Blackpool North (BPN); Carlisle (CAR); Chester (CTR); Chirk (CRK); Colwyn Bay (CWB); Coventry (COV); Crewe (CRE); Edinburgh (EDB); Flint (FLN); Glasgow Central (GLC); Gobowen (GOB); Haymarket (HYM); Holyhead (HHD); Kirkham & Wesham (KKM); Lancaster (LAN); Lichfield Trent Valley (LTV); Liverpool Lime Street (LIV); Liverpool South Parkway (LPY); Llandudno (LLD); Llandudno Junction (LLJ); Lockerbie (LOC); London Euston (EUS); Macclesfield (MAC); Manchester Piccadilly (MAN); Milton Keynes Central (MKC); Motherwell (MTH); Nuneaton (NUN); Oxenholme Lake District (OXN); Penrith (North Lakes) (PNR); Poulton-le-Fylde (PFY); Prestatyn (PRT); Preston (Lancs) (PRE); Rhyl (RHL); Ruabon (RUA); Rugby (RUG); Runcorn (RUN); Sandwell & Dudley (SAD); Shrewsbury (SHR); Stafford (STA); Stockport (SPT); Stoke-on-Trent (SOT); Tamworth (TAM); Telford Central (TFC); Warrington Bank Quay (WBQ); Watford Junction (WFJ); Wellington (Shropshire) (WLN); Wigan North Western (WGN); Wilmslow (WML); Wolverhampton (WVH); Wrexham General (WRX).
+
+For any other station, search the site's own list:
+
+```bash
+curl -s https://www.recenttraintimes.co.uk/Scripts/Custom/station-list.js | tr ',' '\n' | grep -i 'windermere'
+```
+
 ## Delay data
 
-The script reads Recent Train Times, which publishes Network Rail's open data. It makes three requests per lookup: keep it that way. Don't use OpenTrainTimes instead: its robots file asks scripts to stay off its train pages. Avanti decides from its own record, which can differ by a minute.
+The figures come from Recent Train Times, which publishes Network Rail's open data. Each lookup asks it for one page: keep it that way. Don't use OpenTrainTimes instead: its robots file asks scripts to stay off its train pages. Avanti decides from its own record, which can differ by a minute.
 
 Anything that shows the figures must carry this line:
 
